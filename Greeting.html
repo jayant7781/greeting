@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080812">
+<title>Happy New Year 2027</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--gold:#ffd76a;--gold2:#fff0b5}
+  body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#282044 0%,#11101e 42%,#05050c 100%);color:#fff;font-family:Georgia,'Times New Roman',serif}
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8 50%,transparent 60%),radial-gradient(1px 1px at 70% 20%,#fff9 50%,transparent 60%),radial-gradient(2px 2px at 85% 65%,#ffe8a888 50%,transparent 60%),radial-gradient(1px 1px at 35% 80%,#fff9 50%,transparent 60%);background-size:230px 190px;animation:twinkle 4s ease-in-out infinite alternate}
+  @keyframes twinkle{to{opacity:.35}}
+  .wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:34px 16px}
+  .card{width:min(760px,100%);text-align:center;padding:clamp(28px,6vw,58px) clamp(18px,5vw,48px);border:1px solid #f7d77a66;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 0 60px #d8a83b18,inset 0 0 35px #fff1;backdrop-filter:blur(8px);animation:appear 1.1s ease both}
+  @keyframes appear{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+  .eyebrow{color:var(--gold2);letter-spacing:5px;text-transform:uppercase;font:600 12px Arial,sans-serif}
+  h1{margin:22px 0 4px;font-size:clamp(40px,9vw,76px);line-height:1.03;color:#fff5d5;text-shadow:0 0 12px #ffd76a88,0 0 35px #e7a92c55}
+  .year{display:block;font-size:clamp(76px,19vw,150px);font-weight:bold;letter-spacing:4px;line-height:1.05;background:linear-gradient(180deg,#fff8ce 10%,#ffda70 48%,#bd791e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 16px #e9a62a55)}
+  .divider{width:100px;height:2px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .message{max-width:560px;margin:0 auto;color:#f4e9d1;font:17px/1.8 Arial,sans-serif}
+  .wish{display:none;margin:22px auto 0;max-width:550px;padding:18px;border:1px solid #ffd76a66;border-radius:16px;background:#ffd76a12;color:#fff3ca;font:16px/1.7 Arial,sans-serif;animation:appear .5s ease both}
+  .buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+  button{border:0;border-radius:999px;padding:14px 22px;font:700 14px Arial,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  button:hover{transform:translateY(-3px);box-shadow:0 8px 24px #e9b94b33}
+  .primary{background:linear-gradient(135deg,#fff0ae,#e6ad3d);color:#241607}
+  .secondary{background:#ffffff12;border:1px solid #ffffff55;color:#fff}
+  .footer{margin-top:34px;color:#cbbd9c;font:12px Arial,sans-serif;letter-spacing:1px}
+  .sparkle{color:var(--gold);font-size:22px;margin:18px 0}
+  @media(max-width:420px){.eyebrow{letter-spacing:3px;font-size:10px}.message{font-size:15px}.card{border-radius:20px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="stars"></div>
+<main class="wrap">
+  <section class="card">
+    <div class="eyebrow">A fresh beginning • A brighter tomorrow</div>
+    <div class="sparkle">✦ ✧ ✦</div>
+    <h1>Happy New Year</h1>
+    <span class="year">2027</span>
+    <div class="divider"></div>
+    <p class="message">May this New Year bring new hopes, beautiful opportunities, good health and countless reasons to smile. Here's to fresh beginnings, unforgettable memories and dreams coming true!</p>
+    <div id="wish" class="wish">✨ May your days be filled with happiness, your efforts bring success, and every new sunrise give you a reason to believe in something wonderful. Have an amazing 2027! ✨</div>
+    <div class="buttons">
+      <button class="primary" id="surprise">🎁 Open Your New Year Wish</button>
+      <button class="secondary" id="music">♫ Play Celebration Sound</button>
+      <button class="secondary" id="share">↗ Share Greeting</button>
+    </div>
+    <div class="footer">CHEERS TO 365 NEW POSSIBILITIES · 2027</div>
+  </section>
+</main>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+let W,H,rockets=[],particles=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+addEventListener('resize',resize);resize();
+function launch(){rockets.push({x:Math.random()*W,y:H+5,tx:W*(.15+Math.random()*.7),ty:H*(.12+Math.random()*.48),speed:4+Math.random()*2})}
+function burst(x,y){const hue=35+Math.random()*30;for(let i=0;i<65;i++){const a=Math.PI*2*i/65,s=1.2+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*25,max:95,hue, size:1+Math.random()*2})}}
+function frame(){
+ ctx.clearRect(0,0,W,H);
+ rockets.forEach((r,i)=>{r.y-=r.speed;r.x+=(r.tx-r.x)*.008;ctx.fillStyle='#ffe7a0';ctx.beginPath();ctx.arc(r.x,r.y,2,0,Math.PI*2);ctx.fill();if(r.y<=r.ty){burst(r.x,r.y);rockets.splice(i,1)}});
+ particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.vy*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},100%,${65+Math.random()*20}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)});
+ ctx.globalAlpha=1;requestAnimationFrame(frame)
+}
+frame();setInterval(launch,850);setTimeout(launch,300);
+document.getElementById('surprise').addEventListener('click',()=>{const w=document.getElementById('wish');w.style.display=w.style.display==='block'?'none':'block';launch();launch()});
+let audioCtx=null,playing=false,timer=null;
+function chime(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();const notes=[523.25,659.25,783.99,1046.5];notes.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+i*.16+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.16+.35);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.16);o.stop(audioCtx.currentTime+i*.16+.36)})}
+document.getElementById('music').addEventListener('click',async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;const b=document.getElementById('music');if(playing){chime();timer=setInterval(chime,1800);b.textContent='Ⅱ Pause Celebration Sound'}else{clearInterval(timer);b.textContent='♫ Play Celebration Sound'}});
+document.getElementById('share').addEventListener('click',async()=>{const data={title:'Happy New Year 2027',text:'Wishing you happiness, success and wonderful new beginnings in 2027!',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('Greeting link copied! Publish this page first to share it with everyone.')}else alert('Copy this page link from your browser after publishing it.')}catch(e){}});
+</script>
+</body>
+</html>
